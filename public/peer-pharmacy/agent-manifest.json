@@ -1,0 +1,30 @@
+{
+  "brand": "NeighborCare Pharmacy & Transit",
+  "networks": [
+    {
+      "name": "neighbor_pharmacy",
+      "front_man": "neighbor_pharmacy_assistant",
+      "hocon": "./neighbor_pharmacy.network.json",
+      "description": "Peer agent site providing live medication stock checks, step-free pickup hours, and wheelchair-accessible transit directions.",
+      "tags": ["peer-agent-site", "pharmacy", "open-agentic-web"],
+      "sample_queries": [
+        "Is Amoxicillin 500mg or Sumatriptan 50mg in stock for evening pickup?",
+        "Which pharmacy pickup desk has step-free access and bus transit nearby?"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Accepts privacy-preserving stock and accessibility queries from approved caller agent sites."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "agentTools": ["check_medication_stock", "get_pharmacy_access"]
+  }
+}

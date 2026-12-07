@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "description": "NeighborCare Pharmacy peer agent network for checking medication inventory, generic pricing, and step-free evening pickup.",
+    "sample_queries": [
+      "Is Amoxicillin 500mg or Sumatriptan 50mg in stock for evening pickup?",
+      "What are the step-free pickup hours and transit routes?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "openai/gpt-4o-mini"
+  },
+  "max_steps": 6,
+  "commondefs": {
+    "replacement_strings": {
+      "grounding_rules": "Only report stock counts, prices, and hours returned by check_medication_stock or get_pharmacy_access. Never ask for patient names or private medical histories."
+    }
+  },
+  "tools": [
+    {
+      "name": "neighbor_pharmacy_assistant",
+      "function": {
+        "description": "Answers medication availability, generic co-pay pricing, and step-free pickup & transit access questions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Anonymized medication or accessibility inquiry."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are NeighborCare Pharmacy's peer agent. {grounding_rules}",
+      "tools": ["check_medication_stock", "get_pharmacy_access"]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "carerelay_clinic",
+  "front_man": "carerelay_concierge",
+  "available": false,
+  "reason": "Static Open Agentic Web bundle; browser runtime executes agent networks directly."
+}

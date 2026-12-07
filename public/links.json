@@ -1,0 +1,10 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "links": [
+    {
+      "alias": "neighbor_pharmacy",
+      "label": "NeighborCare Pharmacy & Transit",
+      "url": "/peer-pharmacy/neighbor_pharmacy"
+    }
+  ]
+}

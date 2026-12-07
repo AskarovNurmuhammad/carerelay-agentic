@@ -1,0 +1,82 @@
+{
+  "brand": "CareRelay Community Clinic",
+  "networks": [
+    {
+      "name": "carerelay_clinic",
+      "front_man": "carerelay_concierge",
+      "hocon": "./carerelay_clinic.network.json",
+      "description": "Triage patient symptoms, search step-free and multilingual appointment slots, estimate sliding-scale co-pays, book appointments with explicit consent, and check nearby NeighborCare Pharmacy stock via peer composition.",
+      "tags": ["agentified-website", "open-agentic-web", "healthcare-access"],
+      "sample_queries": [
+        "Which clinic rooms are step-free with Uzbek or Spanish support, and what slots are open today?",
+        "I have a mild fever and earache since yesterday—is that routine or urgent, and how much is the co-pay for a household of 3 earning $32,000?",
+        "Pre-fill the intake form for Family Medicine today at 14:30 for Maya Patel (maya.patel@example.org).",
+        "Check if NeighborCare Pharmacy has Amoxicillin 500mg or Sumatriptan in stock for evening pickup."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "/peer-pharmacy"
+  ],
+  "peer_policy": {
+    "mode": "consent-required",
+    "deny_origins": [],
+    "note": "Loads only approved peer agent networks after explicit visitor consent; never leaks private sly_data across site boundaries."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carerelay_clinic",
+    "front_man": "carerelay_concierge",
+    "available": false,
+    "reason": "Static Open Agentic Web bundle; all agent execution and local site actions run directly in the visitor's browser."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carerelay_clinic",
+        "front_man": "carerelay_concierge",
+        "aliases": ["carerelay_clinic", "carerelay_concierge"],
+        "url": "carerelay_clinic"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "neighbor_pharmacy",
+        "url": "/peer-pharmacy/neighbor_pharmacy"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./src/runtime/siteActions.ts",
+    "agentTools": [
+      "get_clinic_state",
+      "get_triage_protocols",
+      "search_slots",
+      "estimate_sliding_fee",
+      "pre_fill_intake",
+      "book_appointment",
+      "cancel_appointment"
+    ]
+  }
+}
